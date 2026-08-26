@@ -140,6 +140,9 @@ test_expect_success 'verify same notes in no fanout and 2/2/36-fanout' 'verify_n
 test_expect_success 'test same notes in 2/38-fanout and 2/2/36-fanout' 'test_same_notes "s|^\(..\)\(..\)|\1/\2/|" "s|^..|&/|"'
 test_expect_success 'verify same notes in 2/38-fanout and 2/2/36-fanout' 'verify_notes'
 
+test_expect_success WITH_BREAKING_CHANGES 'create uppercase note OIDs 2/2/2/34-fanout and 2/2/36-fanout' 'test_same_notes "y/abcdef/ABCDEF/;s|^\(..\)\(..\)|\1/\2/|" "y/abcdef/ABCDEF/;s|^\(..\)\(..\)\(..\)|\1/\2/\3/|"'
+test_expect_success WITH_BREAKING_CHANGES 'verify rejecting same notes in 2/2/2/34-fanout and 2/2/36-fanout' '! verify_notes'
+
 test_expect_success 'test same notes in 2/2/2/34-fanout and 2/2/36-fanout' 'test_same_notes "s|^\(..\)\(..\)|\1/\2/|" "s|^\(..\)\(..\)\(..\)|\1/\2/\3/|"'
 test_expect_success 'verify same notes in 2/2/2/34-fanout and 2/2/36-fanout' 'verify_notes'
 

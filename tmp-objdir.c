@@ -4,6 +4,7 @@
 #include "chdir-notify.h"
 #include "dir.h"
 #include "environment.h"
+#include "hex.h"
 #include "loose.h"
 #include "object-file.h"
 #include "path.h"
@@ -292,7 +293,7 @@ static int migrate_one(struct tmp_objdir *t,
 
 static int is_loose_object_shard(const char *name)
 {
-	return strlen(name) == 2 && isxdigit(name[0]) && isxdigit(name[1]);
+	return strlen(name) == 2 && hex2chr(name, HEX_KIND_OID) >= 0;
 }
 
 static int is_loose_object_idx(const char *name)
